@@ -1,0 +1,1035 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<!-- Nur das eigene Skript, nur Abfragen an die GW2-API -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0wIexfCXwmT8q2RbRlOnkQRBPyCOpUz3mKVkVNzLcuY='; style-src 'sha256-aHjgSFhP3KeyQ9orh0LLxwf90ubbGQCJ9BV3ElyTY3Q='; connect-src https://api.guildwars2.com; img-src https://render.guildwars2.com; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Gildenhalle [SOUL] · Was kann ich beitragen?</title>
+<style>
+/* Gemeinsam für beide Seiten */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #1e1f22; color: #f2f3f5; font: 15px/1.4 system-ui, "Segoe UI", Inter, sans-serif; }
+main { position: relative; max-width: 1240px; margin: 0 auto; padding: 28px 20px 40px; }
+html[lang=de] [data-l=en], html[lang=en] [data-l=de] { display: none; }
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Reiter und Sprache */
+.kopfzeile { display: flex; justify-content: space-between; align-items: center; height: 34px; margin-bottom: 32px; }
+.reiter { display: flex; gap: 26px; }
+.reiter a { color: #a5abb3; font-weight: 600; padding: 6px 0; border-bottom: 2px solid transparent;
+  text-decoration: none; }
+.reiter a:hover, .reiter a.an { color: #fff; text-decoration: none; }
+.reiter a.an { border-color: #e8b64c; }
+.sprache { display: flex; flex: none; background: #2b2d31; border-radius: 99px; padding: 3px; }
+.sprache button { background: none; border: 0; color: #a5abb3; font: 600 12.5px "Segoe UI", system-ui, sans-serif;
+  width: 38px; padding: 5px 0; border-radius: 99px; cursor: pointer; }
+.sprache button.an { background: #3f4248; color: #fff; }
+
+/* Titel und Events */
+.titel { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px 40px;
+  margin-bottom: 26px; }
+h1 { font-size: 30px; font-weight: 750; letter-spacing: -0.3px; }
+.stand { color: #b5bac1; margin-top: 4px; }
+.stand b { color: #f2f3f5; font-weight: 650; }
+#events { max-width: 520px; max-height: 40vh; overflow: auto; border-left: 2px solid #e8b64c; padding-left: 14px; }
+#events h2 { margin: 0; color: #a5abb3; font-size: 13px; font-weight: 600; }
+#events p { font-size: 14px; margin-top: 2px; overflow-wrap: anywhere; }
+@media (min-width: 761px) {  /* sonst springt es, wenn die Events kommen */
+  .titel { min-height: 84px; margin-bottom: 12px; }
+}
+
+/* Key-Feld und Meldung */
+.key { background: #2b2d31; border-radius: 16px; padding: 20px 24px; margin-bottom: 20px; }
+.key summary { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 650; list-style: none; }
+.key summary::-webkit-details-marker { display: none; }
+.key svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.key:not([open]) { position: absolute; top: 28px; right: 114px; margin: 0; padding: 0; border-radius: 99px; }
+.key:not([open]) summary { height: 34px; padding: 0 14px; color: #a5abb3; font-size: 12.5px; font-weight: 600; }
+.key:not([open]) summary:hover { color: #fff; }
+@media (max-width: 480px) {  /* vom Key-Knopf bleibt nur das Symbol */
+  .reiter { gap: 18px; }
+  .key:not([open]) summary { padding: 0 9px; }
+  .key:not([open]) summary span { position: absolute; opacity: 0; pointer-events: none; }
+}
+.zeile { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.zeile input { flex: 1 1 380px; background: #1e1f22; border: 1px solid #3a3c42; border-radius: 8px; color: #f2f3f5;
+  padding: 9px 11px; font: 14px ui-monospace, Consolas, monospace; }
+.zeile button { background: #e8b64c; color: #1e1f22; border: 0; border-radius: 8px; padding: 9px 18px;
+  font-weight: 700; cursor: pointer; }
+.zeile button:disabled { opacity: .6; cursor: wait; }
+.merken { display: inline-flex; gap: 6px; align-items: center; margin-top: 8px; font-weight: 400; color: #b5bac1; }
+.klein { color: #949ba4; font-size: 13px; margin-top: 8px; }
+.klein a { color: #8ab4f8; text-decoration: underline; }
+.meldung { margin-bottom: 16px; font-weight: 650; }
+.meldung.gut { color: #43b581; }
+.meldung.warn { color: #f0c667; font-size: 14px; font-weight: 400; }
+.meldung.fehler { color: #f0766e; }
+.meldung:empty { display: none; }
+.meldung small { display: block; margin-top: 2px; color: #949ba4; font-size: 13px; font-weight: 400; }
+
+#alter.veraltet { color: #e8b64c; }
+.meldung.gut { color: #fff; font-size: 19px; }
+
+/* Karten und Leisten */
+.kachel, .leiste { background: #2b2d31; border-radius: 16px; }
+.kachel summary, .leiste summary { cursor: pointer; list-style: none; border-radius: 16px; }
+.kachel summary::-webkit-details-marker, .leiste summary::-webkit-details-marker { display: none; }
+.kachel summary:hover, .leiste summary:hover { background: #303338; }
+.oben::after, .leiste summary::after { content: ""; flex: none; width: 7px; height: 7px; margin: 0 4px 0 auto;
+  border: solid #7d848d; border-width: 0 2px 2px 0; transform: translateY(-3px) rotate(45deg); }
+[open] > summary .oben::after, .leiste[open] summary::after { transform: translateY(1px) rotate(-135deg); }
+.innen { padding: 0 18px 18px; font-size: 13.5px; color: #b5bac1; }
+.innen > * + * { margin-top: 8px; }
+
+.liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
+.liste:has([open]) { align-items: start; }  /* sonst wachsen die Nachbarn mit */
+.kachel summary { padding: 18px 18px 16px; }
+.kachel summary > *, .haupt, .neben { display: block; }
+.kachel .oben { display: flex; align-items: center; gap: 14px; min-height: 60px; }
+.symbol { flex: 0 0 52px; height: 52px; border-radius: 12px; overflow: hidden; background: #111; }
+.symbol img { width: 100%; height: 100%; display: block; }
+.haupt { font-weight: 650; font-size: 16px; line-height: 1.25; }
+/* ohne Maus soll auch der Name nur aufklappen */
+@media (hover: none), (pointer: coarse) {
+  .haupt a { pointer-events: none; }
+}
+.neben { color: #a5abb3; font-size: 14px; margin-top: 1px; }
+.gib { color: #a5abb3; font-size: 14px; margin-top: 12px; min-height: 22px; }
+.gib b { color: #43b581; font-size: 16px; }
+@media (max-width: 600px) {
+  .gib:empty { display: none; }
+  .kachel summary { padding-bottom: 18px; }
+}
+.kachel .balken, .leiste .balken { display: flex; gap: 2px; height: 8px; background: #17181a; border-radius: 9px;
+  overflow: hidden; }
+.kachel .balken { margin-top: 16px; }
+.balken i { background: #5f8f7c; }
+.balken .du { background: #43b581; }
+.kachel.nichts { background: #242529; }
+.kachel.nichts .haupt { color: #b5bac1; }
+.kachel.nichts .symbol { filter: grayscale(.7); opacity: .6; }
+.kachel.nichts .balken i { background: #4a5a54; }
+
+/* Rezeptbaum */
+.baum { margin-top: 6px; }
+.knoten { display: flex; align-items: center; gap: 7px; margin-top: 5px; }
+.knoten img { flex: 0 0 26px; width: 26px; height: 26px; border-radius: 4px; background: #111; }
+.knoten .n { font-weight: 700; font-size: 13.5px; min-width: 30px; }
+.knoten .name { font-size: 13px; line-height: 1.2; }
+.knoten .name small { display: block; color: #8e949c; font-size: 11.5px; }
+.knoten .name .beruf { color: #c9a24a; }
+.knoten .du-hat { margin-left: auto; color: #43b581; font-size: 12px; font-weight: 650; white-space: nowrap;
+  padding-left: 6px; }
+.knoten .du-hat.null { color: #6d727a; font-weight: 400; }
+.unter { margin-left: 13px; padding-left: 10px; border-left: 2px solid #3a3c42; }
+.leer-hinweis { color: #949ba4; font-size: 12.5px; margin-top: 6px; }
+
+/* Ätherium, Neu seit und Als Nächstes */
+.leiste { margin-top: 16px; }
+.leiste summary, .leiste.naechstes { display: flex; align-items: center; gap: 14px; padding: 13px 18px;
+  min-height: 58px; }
+.leiste h2 { font-size: 15px; font-weight: 650; }
+.leiste .symbol { flex-basis: 32px; height: 32px; border-radius: 8px; }
+.leiste .balken { flex: 0 1 220px; }
+.leise { color: #a5abb3; font-size: 14px; }
+.leise.voll { color: #e8b64c; }
+.leiste.naechstes { margin: 0 0 16px; }
+.naechstes .symbol { flex-basis: 52px; height: 52px; border-radius: 12px; }
+.naechstes h2 { font-size: 17px; }
+.naechstes .leise { color: #dbdee1; }
+.naechstes .balken { flex: 1 1 200px; margin-left: 26px; }
+.leiste summary .leise:last-child { margin-left: auto; }
+.leiste summary::after { margin-left: 0; }
+.leiste .innen { display: grid; gap: 18px; padding-top: 4px; }
+.leiste .innen p { margin-bottom: 8px; }
+.reihe { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px 18px; }
+.reihe div { display: flex; align-items: center; gap: 10px; color: #dbdee1; font-size: 14px; }
+.reihe img { width: 28px; height: 28px; border-radius: 6px; }
+.reihe b { color: #43b581; }
+@media (max-width: 760px) {
+  .leiste .balken { display: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="kopfzeile">
+    <nav class="reiter" aria-label="Seiten / Pages">
+      <a href="https://rama-lord.github.io/soul-gildenhalle/" class="an" aria-current="page">
+        <span data-l="de">Gildenhalle</span><span data-l="en">Guild hall</span></a>
+      <a href="https://rama-lord.github.io/nice-to-know/">Nice to know</a>
+    </nav>
+    <div class="sprache" role="group" aria-label="Sprache / Language">
+      <button data-spr="de" lang="de" title="Deutsch" aria-label="Deutsch">DE</button>
+      <button data-spr="en" lang="en" title="English" aria-label="English">EN</button>
+    </div>
+  </div>
+
+  <header class="titel">
+    <div>
+      <h1>
+        <span data-l="de">Was kann ich beitragen?</span><span data-l="en">What can I contribute?</span>
+      </h1>
+      <p class="stand">
+        <span data-l="de">Spenden bei <b><a href="https://wiki-de.guildwars2.com/wiki/Esa_der_Geizige" target="_blank"
+          rel="noopener">Esa der Geizige</a></b>, <a href="https://wiki-de.guildwars2.com/wiki/Gilden-Halle"
+          target="_blank" rel="noopener">Gildenhalle</a> oder <a href="https://wiki-de.guildwars2.com/wiki/Löwenstein"
+          target="_blank" rel="noopener">Löwenstein</a> · geprüft</span>
+        <span data-l="en">Donate to <b><a href="https://wiki.guildwars2.com/wiki/Esa_the_Frugal" target="_blank"
+          rel="noopener">Esa the Frugal</a></b>, <a href="https://wiki.guildwars2.com/wiki/Guild_hall"
+          target="_blank" rel="noopener">guild hall</a> or <a href="https://wiki.guildwars2.com/wiki/Lion's_Arch"
+          target="_blank" rel="noopener">Lion's Arch</a> · checked</span>
+        <span id="alter"></span>
+      </p>
+    </div>
+    <section id="events" hidden>
+      <h2><span data-l="de">Gilden-Events</span><span data-l="en">Guild events</span></h2>
+      <div></div>
+    </section>
+  </header>
+
+  <details class="key" id="keybox" open>
+    <summary>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="16" r="4"/><path d="m11 13 9-9m-4 4 3 3"/></svg>
+      <span data-l="de">API-Key</span><span data-l="en">API key</span>
+    </summary>
+    <div class="zeile">
+      <input id="key" type="password" autocomplete="off" spellcheck="false" aria-label="API-Key">
+      <button id="los"><span data-l="de">Abgleichen</span><span data-l="en">Compare</span></button>
+    </div>
+    <label class="merken">
+      <input type="checkbox" id="merken">
+      <span data-l="de">In diesem Browser merken</span><span data-l="en">Remember in this browser</span>
+    </label>
+    <p class="klein" data-l="de">
+      Benötigte Rechte: <b>account</b>, <b>inventories</b>, <b>characters</b>.
+      Mitglieder von [SOUL] sehen mit <b>guilds</b> auch Gilden-Events und Ätherium. Einen Key erstellst du unter
+      <a href="https://account.arena.net/applications" target="_blank"
+        rel="noopener">account.arena.net/applications</a>.
+      Er kann nur lesen und geht nur an die offizielle GW2-API (api.guildwars2.com).
+      Key und Accountdaten bleiben in deinem Browser, ohne „merken“ nur für diesen Tab.
+    </p>
+    <p class="klein" data-l="en">
+      Required permissions: <b>account</b>, <b>inventories</b>, <b>characters</b>.
+      With <b>guilds</b>, members of [SOUL] also see guild events and aetherium. Create a key at
+      <a href="https://account.arena.net/applications" target="_blank"
+        rel="noopener">account.arena.net/applications</a>.
+      It is read-only and is only sent to the official GW2 API (api.guildwars2.com).
+      Key and account data stay in your browser, and without “remember” only in this tab.
+    </p>
+  </details>
+  <p id="meldung" class="meldung" role="status"></p>
+
+  <div id="naechstes"></div>
+  <div id="liste" class="liste"></div>
+  <div id="besuch"></div>
+  <div id="mine"></div>
+</main>
+
+<script id="daten" type="application/json">{"gilde":"4047FE13-C3B4-F111-BB23-0682DCD723ED","mine":{"lager":[[0,500],[2,1500],[8,3000]],"rate":[[0,60],[5,72],[12,90]],"symbol":"https://render.guildwars2.com/file/B411CE2EAD3BCE03E063D7EBEA43BED77B4FE4C4/1228521.png"},"kosten":{"70":[3000,300],"156":[1000,150],"162":[2000,500],"236":[500,100],"272":[5000,300],"320":[3000,500],"444":[3000,300],"506":[3000,500],"509":[3000,300],"550":[500,250],"630":[3000,500],"638":[3000,300],"756":[1000,150],"770":[5000,300],"782":[5000,300]},"naechstes":{"id":506,"fehlt":[[67826,21]]},"schatz":{"zeit":1798304734,"gemeldet":[70,120,129,156,162,176,233,236,272,290,292,303,308,320,322,334,354,360,379,381,382,415,423,443,444,458,506,509,550,605,615,621,630,638,756,770,782,840],"ausbauten":[{"id":70,"de":"Gilden-Waffenschmied 1","en":"Guild Weaponsmith 1","symbol":"https://render.guildwars2.com/file/DE04AED41199279896940C235A0EE01CDFCA319D/1228511.png","braucht":{"19685":150,"19712":150,"43775":4,"77256":100}},{"id":156,"de":"Gilden-Verbesserung: PvP-Belohnungsverstärkung","en":"Guild Enhancement: PvP Reward Boost","symbol":"https://render.guildwars2.com/file/A8FF5AA0FD4FC0D3D266DCC952E3EA6A4F665002/1228493.png","braucht":{"19663":10,"20799":10,"24294":50,"66529":80,"70820":100,"71580":15,"72224":10}},{"id":162,"de":"Arena-Restaurierung 2","en":"Arena Restoration 2","symbol":"https://render.guildwars2.com/file/FB075121065DECADA2F6BF1242AD73E96A4DC151/1228477.png","braucht":{"19684":500,"19709":500,"19721":200,"24294":400,"24341":400,"24522":100,"43774":4,"43775":4,"69392":50,"70820":500}},{"id":236,"de":"Missionsplatz: PvP","en":"Mission Slot: PvP","symbol":"https://render.guildwars2.com/file/E37B0E392EC74A04C5A54000083F08073E22F6BE/1228494.png","braucht":{"19721":25,"19735":300,"19747":100,"24282":50,"24294":50,"24356":50,"36507":15,"70820":250}},{"id":272,"de":"Holz-Synthetisierer 2","en":"Lumber Synthesizer 2","symbol":"https://render.guildwars2.com/file/40575803EFBF22976425022F41CA0F90AC5DD60C/1228628.png","braucht":{"19714":250,"19721":5,"24276":200,"46734":5}},{"id":320,"de":"Synthese-Ertrag 1","en":"Synthesis Output 1","symbol":"https://render.guildwars2.com/file/62EE60135E27970C3CA32D410E35A7774109A423/1228623.png","braucht":{"19721":125,"69392":50,"69432":50,"69434":50}},{"id":444,"de":"Gilden-Verbesserung: Welt-Erfahrungspunkte","en":"Guild Enhancement: World Experience","symbol":"https://render.guildwars2.com/file/D27DADF65CFC5250ECC43525C6543CAFB66C0F41/1228582.png","braucht":{"12474":500,"19663":20,"20799":20,"24350":50,"24356":50,"71473":10,"71580":20,"72224":10}},{"id":506,"de":"Minenschacht 2","en":"Mine Excavation 2","symbol":"https://render.guildwars2.com/file/0A029254FA700646EB7DF2AD1A25B65B6465D764/1228526.png","braucht":{"9576":7,"19684":1000,"19709":1000,"24315":20,"67826":100,"73034":50}},{"id":509,"de":"Erz-Synthetisierer 2","en":"Ore Synthesizer 2","symbol":"https://render.guildwars2.com/file/74509867BE68E54C1E099A2265D7969AA09804F9/1228633.png","braucht":{"19699":200,"19703":200,"19721":50,"24468":100,"24469":100,"24470":100,"24471":100,"24501":100,"24535":100,"24889":100}},{"id":550,"de":"WvW-Gilden-Beanspruchung: Lager","en":"WvW Guild Claiming: Camps","symbol":"https://render.guildwars2.com/file/FC01440008FD80FEC6EA13D632F4FD2267C9081A/1202638.png","braucht":{"13006":100,"19684":250,"19709":250,"71473":15}},{"id":630,"de":"Gilden-Händler 2","en":"Guild Trader 2","symbol":"https://render.guildwars2.com/file/65ED96F17940B6FF0E01DF77E6A97668476717E6/1228506.png","braucht":{"19685":100,"19712":100,"19721":70,"19737":100,"19746":100,"19976":50,"20017":5}},{"id":638,"de":"Gilden-Miniatur-Händler 1","en":"Guild Miniature Merchant 1","symbol":"https://render.guildwars2.com/file/619D25726AC868FE9EA96C352074313DF8DDD5A5/1228502.png","braucht":{"19685":80,"19712":80,"44941":50,"69434":10}},{"id":756,"de":"Gilden-Verbesserung: Welt-Belohnungspfade","en":"Guild Enhancement: World Reward Tracks","symbol":"https://render.guildwars2.com/file/0226BE9BC6925301FB53BDEE11A432760AE2187B/1451166.png","braucht":{"12476":80,"19663":10,"20799":10,"24341":50,"71473":80,"71580":15,"72224":10}},{"id":770,"de":"Stoff-Synthetisierer 2","en":"Cloth Synthesizer 2","symbol":"https://render.guildwars2.com/file/D87857069453052AE10F1863B96856B1A4BB9F02/1494359.png","braucht":{"19721":5,"19742":250,"24276":200,"46734":5}},{"id":782,"de":"Leder-Synthetisierer 2","en":"Leather Synthesizer 2","symbol":"https://render.guildwars2.com/file/EC244431357A93ED68179702BB15CEDD0F07E6B8/1494364.png","braucht":{"19721":5,"19734":250,"24276":200,"46734":5}}],"bestand":{"9576":7,"12474":500,"12476":80,"13006":100,"19663":40,"19684":1750,"19685":250,"19699":200,"19703":200,"19709":1750,"19712":250,"19714":250,"19721":485,"19734":250,"19735":300,"19737":100,"19742":250,"19746":100,"19747":100,"19976":50,"20017":5,"20799":40,"24276":600,"24282":50,"24294":500,"24315":20,"24341":450,"24350":50,"24356":100,"24468":100,"24469":83,"24470":93,"24471":31,"24501":100,"24522":100,"24535":100,"24889":78,"36507":15,"43774":4,"43775":8,"44941":50,"46734":15,"66529":80,"67826":79,"69392":100,"69432":50,"69434":60,"70820":176,"71473":105,"71580":50,"72224":30,"73034":50,"77256":100},"namen":{"9576":{"de":"Dicke Ledertasche mit 18 Plätzen","en":"18 Slot Thick Leather Pack","symbol":"https://render.guildwars2.com/file/545E084015DC05A555170BB3D063193A346E1573/222432.png"},"12474":{"de":"Laib Safranbrot","en":"Loaf of Saffron Bread","symbol":"https://render.guildwars2.com/file/EC4E1C719B91A91668C73CCDA31E9E132305216C/433661.png"},"12476":{"de":"Safrangefüllter Pilz","en":"Saffron Stuffed Mushroom","symbol":"https://render.guildwars2.com/file/06EAE9007CA0A9B76607469F7A2E5738DDB44D5E/433663.png"},"13006":{"de":"Rune der Lagerung","en":"Rune of Holding","symbol":"https://render.guildwars2.com/file/C7F70E23C60990209605F33E1ED3ACCEB04FBFAF/63498.png"},"19663":{"de":"Flasche mit elonischem Wein","en":"Bottle of Elonian Wine","symbol":"https://render.guildwars2.com/file/CC720B5A5810A84FD97AB00FA43F1679C48074DE/455843.png"},"19684":{"de":"Mithrilbarren","en":"Mithril Ingot","symbol":"https://render.guildwars2.com/file/7B0701F4092237431EDC72340BC89AA126EA4EF0/65913.png"},"19685":{"de":"Orichalcumbarren","en":"Orichalcum Ingot","symbol":"https://render.guildwars2.com/file/D1941454313ACCB234906840E1FB401D49091B96/220460.png"},"19699":{"de":"Eisenerz","en":"Iron Ore","symbol":"https://render.guildwars2.com/file/C1FD07F60E0B74C497761C1C014D03E402E60C6F/65927.png"},"19703":{"de":"Silbererz","en":"Silver Ore","symbol":"https://render.guildwars2.com/file/DA1D9FCF3006222DEE691016EFF8AEE162C3431D/65931.png"},"19709":{"de":"Alte Holzplanke","en":"Elder Wood Plank","symbol":"https://render.guildwars2.com/file/DB5C0A4EB6E7F730DAC3B3DE7032482792E76FA7/220462.png"},"19712":{"de":"Antike Holzplanke","en":"Ancient Wood Plank","symbol":"https://render.guildwars2.com/file/4A0C6F64BD7AD446ADCA0177C052D732582EE90A/220464.png"},"19714":{"de":"Abgelagerte Holzplanke","en":"Seasoned Wood Plank","symbol":"https://render.guildwars2.com/file/6CFF221BAA7877C54B243D1DE9C8A211BB6AE170/65938.png"},"19721":{"de":"Ektoplasmakugel","en":"Glob of Ectoplasm","symbol":"https://render.guildwars2.com/file/18CE5D78317265000CF3C23ED76AB3CEE86BA60E/65941.png"},"19734":{"de":"Getrockneter rauer Lederflicken","en":"Cured Coarse Leather Square","symbol":"https://render.guildwars2.com/file/060124C6B61BBFD79333E063AA28E37B300F210A/65951.png"},"19735":{"de":"Gegerbter dicker Lederflicken","en":"Cured Thick Leather Square","symbol":"https://render.guildwars2.com/file/12B5A77DE31564F344BFD46875C3200E9105E0A8/65952.png"},"19737":{"de":"Getrockneter gehärteter Lederflicken","en":"Cured Hardened Leather Square","symbol":"https://render.guildwars2.com/file/BB34A319132236042659CE7B31DF6FA890FF6501/65954.png"},"19742":{"de":"Baumwollballen","en":"Bolt of Cotton","symbol":"https://render.guildwars2.com/file/2EA1366176E09ECFCA1E93441ACAEF10E7C93B7A/63542.png"},"19746":{"de":"Gazeballen","en":"Bolt of Gossamer","symbol":"https://render.guildwars2.com/file/7FBA68B71DB805E416315067DD0DDEEB204CFC65/63577.png"},"19747":{"de":"Seidenballen","en":"Bolt of Silk","symbol":"https://render.guildwars2.com/file/17570FF5167A03B42605BEE44AFFF0547E07C0F4/65960.png"},"19976":{"de":"Mystische Münze","en":"Mystic Coin","symbol":"https://render.guildwars2.com/file/AB0317DF5B0E1BA47436A5420248660765154C08/62864.png"},"20017":{"de":"Handelsposten-Express","en":"Trading Post Express","symbol":"https://render.guildwars2.com/file/550278CE4303EB99084810B33F6A9ECA1FEBE693/220569.png"},"20799":{"de":"Mystischer Kristall","en":"Mystic Crystal","symbol":"https://render.guildwars2.com/file/045C05C2F83A59FC4B6F15073465C5D3040E4DF5/65674.png"},"24276":{"de":"Haufen weißglühenden Staubs","en":"Pile of Incandescent Dust","symbol":"https://render.guildwars2.com/file/3501C2BBADF95BE5F14E31484850E851EFCA33CB/434536.png"},"24282":{"de":"Wirkungsvoller Giftbeutel","en":"Potent Venom Sac","symbol":"https://render.guildwars2.com/file/EA6A4C91F561EC5667947AEFE4CA436D0631CBE3/66938.png"},"24294":{"de":"Phiole mit wirkungsvollem Blut","en":"Vial of Potent Blood","symbol":"https://render.guildwars2.com/file/99AAE49EABF9A2415940FDB83CA1CE5E6E256020/66949.png"},"24315":{"de":"Geschmolzener Magnetstein","en":"Molten Lodestone","symbol":"https://render.guildwars2.com/file/76910A3A41C33D0FF09EF3CBDA4B079706150FB9/66968.png"},"24341":{"de":"Großer Knochen","en":"Large Bone","symbol":"https://render.guildwars2.com/file/13F077BA5D5C6324CFCB0A2E39050F24A441190B/66987.png"},"24350":{"de":"Große Klaue","en":"Large Claw","symbol":"https://render.guildwars2.com/file/3A4D64F4CE2951F358DE0AFCEA6551050FB4B4A7/66420.png"},"24356":{"de":"Großer Fangzahn","en":"Large Fang","symbol":"https://render.guildwars2.com/file/DED4F23E44430C2BE1C0D491145A4946FC7D7C6F/223793.png"},"24468":{"de":"Peridotnugget","en":"Peridot Nugget","symbol":"https://render.guildwars2.com/file/ACA124CE1DBE22F3F64BAFC8F7D7F4B3B4F45E17/220911.png"},"24469":{"de":"Karneolnugget","en":"Carnelian Nugget","symbol":"https://render.guildwars2.com/file/5BFE9A910EAA6B4D56FA2BAD11A1D03ED91B2CD0/220912.png"},"24470":{"de":"Lapisnugget","en":"Lapis Nugget","symbol":"https://render.guildwars2.com/file/98345E1004EBC610B76092D27DFFC673F539BD4F/220913.png"},"24471":{"de":"Sonnensteinnugget","en":"Sunstone Nugget","symbol":"https://render.guildwars2.com/file/FFB03B78C09C6AE394A94346D00E7105BE14042B/220914.png"},"24501":{"de":"Amethystnugget","en":"Amethyst Nugget","symbol":"https://render.guildwars2.com/file/1E7D30E6DC75FFB1E8B06F6BFD0E72F80F52E52A/220941.png"},"24522":{"de":"Opalkugel","en":"Opal Orb","symbol":"https://render.guildwars2.com/file/62CE38CB99469CBADDAD6FF4A221F75B636AA55D/220957.png"},"24535":{"de":"Topasnugget","en":"Topaz Nugget","symbol":"https://render.guildwars2.com/file/11B59BBE4A46F32A33542333B128E81545D93418/220961.png"},"24889":{"de":"Spinellnugget","en":"Spinel Nugget","symbol":"https://render.guildwars2.com/file/6BBC6C0FF016580515047BD60B9EB7603C082D29/221186.png"},"36507":{"de":"Zeitmarke für selbsterstellte Arenen","en":"Custom Arena Time Token","symbol":"https://render.guildwars2.com/file/62566FF228E11BD4FE3856A5187E36AE4E58B390/575065.png"},"43774":{"de":"Himmlische aufwändige Gaze-Insignie","en":"Celestial Intricate Gossamer Insignia","symbol":"https://render.guildwars2.com/file/BFD0077336F91771530D59F46B7AEC1EFBF12BFA/434360.png"},"43775":{"de":"Himmlische orichalcumdurchdrungene Inschrift","en":"Celestial Orichalcum Imbued Inscription","symbol":"https://render.guildwars2.com/file/9C1FA22BC16F3C7636CE324901ECD46E9700E9AC/340499.png"},"44941":{"de":"Uhrwerk-Zwischenzahnrad","en":"Watchwork Sprocket","symbol":"https://render.guildwars2.com/file/F996013B7E4AB74F0D73EE38723521BEA9B8D67F/619700.png"},"46734":{"de":"Aufsteigender Stern","en":"Empyreal Star","symbol":"https://render.guildwars2.com/file/1AF8B122915F042AF6749C0AE4583FA963DADF56/631483.png"},"66529":{"de":"Schüssel mit pfeffrigem Kaktussalat","en":"Bowl of Black Pepper Cactus Salad","symbol":"https://render.guildwars2.com/file/69EE049FDCF633B4200A61B816262ADEC46D0E80/831445.png"},"67826":{"de":"Silberwüsten-Schaufel","en":"Silverwastes Shovel","symbol":"https://render.guildwars2.com/file/0C0D0D803F9F6F7402449EB70CE6410909F33453/526107.png"},"69392":{"de":"Ley-Linien-Funke","en":"Ley Line Spark","symbol":"https://render.guildwars2.com/file/C4676E0C0FAEB44FB538EFEA4E36F39B012E1A06/1204970.png"},"69432":{"de":"Haufen Güldener Staub","en":"Pile of Auric Dust","symbol":"https://render.guildwars2.com/file/FDC53CC11B9AB85DB076EDB07AF3D274BF47BC3D/1204963.png"},"69434":{"de":"Flasche Luftschiff-Öl","en":"Bottle of Airship Oil","symbol":"https://render.guildwars2.com/file/0ECB0DB23BF2E0F0FE2103044D5AB06748772CB8/1204962.png"},"70820":{"de":"Scherbe des Ruhms","en":"Shard of Glory","symbol":"https://render.guildwars2.com/file/6BBA010474B8CCE22392E71EF81E5FDB662BC32F/1206834.png"},"71473":{"de":"Abzeichen des Tributs","en":"Badge of Tribute","symbol":"https://render.guildwars2.com/file/767E3830B0AFF098AFF228E5DB7831A39F467355/1203097.png"},"71580":{"de":"Glashumpen","en":"Glass Mug","symbol":"https://render.guildwars2.com/file/C8B32231DEE0312A39010FDC116E1D2304690391/1301771.png"},"72224":{"de":"Leeres Fass","en":"Empty Keg","symbol":"https://render.guildwars2.com/file/93719EC76AF9B666F1195E7FB9530EFF4C152504/63122.png"},"73034":{"de":"Phiole mit Leinsamenöl","en":"Vial of Linseed Oil","symbol":"https://render.guildwars2.com/file/B73F53BA2F4BFA1EB8F0FA45F05C9DF542EDE952/65660.png"},"77256":{"de":"Mahlstein","en":"Milling Stone","symbol":"https://render.guildwars2.com/file/657F0902F3331F960A6DB93B06419714504D3DAC/1201834.png"}}},"berufe":{"Armorsmith":"Rüstungsschmied","Artificer":"Konstrukteur","Chef":"Koch","Huntsman":"Waidmann","Jeweler":"Juwelier","Leatherworker":"Lederer","Scribe":"Schreiber","Tailor":"Schneider","Weaponsmith":"Waffenschmied"},"materialien":[{"id":70820,"fehlt":674,"da":176,"gesamt":850},{"id":24471,"fehlt":69,"da":31,"gesamt":100},{"id":19685,"fehlt":80,"da":250,"gesamt":330},{"id":19712,"fehlt":80,"da":250,"gesamt":330},{"id":24889,"fehlt":22,"da":78,"gesamt":100},{"id":67826,"fehlt":21,"da":79,"gesamt":100},{"id":24469,"fehlt":17,"da":83,"gesamt":100},{"id":24470,"fehlt":7,"da":93,"gesamt":100}],"rezepte":{"19685":{"berufe":["Armorsmith","Artificer","Weaponsmith","Scribe","Huntsman","Jeweler"],"stufe":400,"ergibt":1,"zutaten":[{"id":19701,"n":2}]},"19712":{"berufe":["Artificer","Weaponsmith","Scribe","Huntsman"],"stufe":400,"ergibt":1,"zutaten":[{"id":19725,"n":3}]},"24469":{"berufe":["Jeweler"],"stufe":50,"ergibt":1,"zutaten":[{"id":24464,"n":1},{"id":24467,"n":1},{"id":24272,"n":1}]},"24471":{"berufe":["Jeweler"],"stufe":50,"ergibt":1,"zutaten":[{"id":24467,"n":1},{"id":24884,"n":1},{"id":24272,"n":1}]},"24470":{"berufe":["Jeweler"],"stufe":50,"ergibt":1,"zutaten":[{"id":24465,"n":1},{"id":24466,"n":1},{"id":24272,"n":1}]},"24889":{"berufe":["Jeweler"],"stufe":50,"ergibt":1,"zutaten":[{"id":24500,"n":1},{"id":24464,"n":1},{"id":24272,"n":1}]}},"namen":{"70820":{"de":"Scherbe des Ruhms","en":"Shard of Glory","symbol":"https://render.guildwars2.com/file/6BBA010474B8CCE22392E71EF81E5FDB662BC32F/1206834.png"},"24471":{"de":"Sonnensteinnugget","en":"Sunstone Nugget","symbol":"https://render.guildwars2.com/file/FFB03B78C09C6AE394A94346D00E7105BE14042B/220914.png"},"19685":{"de":"Orichalcumbarren","en":"Orichalcum Ingot","symbol":"https://render.guildwars2.com/file/D1941454313ACCB234906840E1FB401D49091B96/220460.png"},"19712":{"de":"Antike Holzplanke","en":"Ancient Wood Plank","symbol":"https://render.guildwars2.com/file/4A0C6F64BD7AD446ADCA0177C052D732582EE90A/220464.png"},"24889":{"de":"Spinellnugget","en":"Spinel Nugget","symbol":"https://render.guildwars2.com/file/6BBC6C0FF016580515047BD60B9EB7603C082D29/221186.png"},"67826":{"de":"Silberwüsten-Schaufel","en":"Silverwastes Shovel","symbol":"https://render.guildwars2.com/file/0C0D0D803F9F6F7402449EB70CE6410909F33453/526107.png"},"24469":{"de":"Karneolnugget","en":"Carnelian Nugget","symbol":"https://render.guildwars2.com/file/5BFE9A910EAA6B4D56FA2BAD11A1D03ED91B2CD0/220912.png"},"24470":{"de":"Lapisnugget","en":"Lapis Nugget","symbol":"https://render.guildwars2.com/file/98345E1004EBC610B76092D27DFFC673F539BD4F/220913.png"},"19701":{"de":"Orichalcum-Erz","en":"Orichalcum Ore","symbol":"https://render.guildwars2.com/file/A6E2C82153BA684E2D05D3FCA09F3E02431366ED/220461.png"},"19725":{"de":"Antiker Holzblock","en":"Ancient Wood Log","symbol":"https://render.guildwars2.com/file/5C999770AB7CC1F85D270A50C205673DF8B6E104/220467.png"},"24464":{"de":"Granatkiesel","en":"Garnet Pebble","symbol":"https://render.guildwars2.com/file/62432B92985A9F759F24C55675429696060F0B1D/220907.png"},"24467":{"de":"Tigeraugenkiesel","en":"Tiger's Eye Pebble","symbol":"https://render.guildwars2.com/file/163AD43C145B93F350023F6ADAD51305C93B960D/220910.png"},"24272":{"de":"Haufen glitzernden Staubs","en":"Pile of Glittering Dust","symbol":"https://render.guildwars2.com/file/F438A5EFB89C4ED6F8A04FE6E7060D05C294C4C6/434532.png"},"24884":{"de":"Kupferdublone","en":"Copper Doubloon","symbol":"https://render.guildwars2.com/file/DBA477C50202162C7CA47F422F7CB306B71C2AC8/221185.png"},"24465":{"de":"Türkiskiesel","en":"Turquoise Pebble","symbol":"https://render.guildwars2.com/file/29156EE072F52C2EE7C9B45CC91DA0F79539D1D7/220908.png"},"24466":{"de":"Malachitkiesel","en":"Malachite Pebble","symbol":"https://render.guildwars2.com/file/0545ACA4031B6A343418223C9B9D601941C29BE2/220909.png"},"24500":{"de":"Perle","en":"Pearl","symbol":"https://render.guildwars2.com/file/CD4E4A59A6E86211F71DAF5366EF4F3A6B73E0D0/66268.png"}}}</script>
+<script>
+"use strict";
+// Gemeinsam für Gildenhalle und Nice to know
+
+const $ = id => document.getElementById(id);
+
+// Alles als Text einfügen, innerHTML ist per CSP gesperrt
+
+// wirft Leeres raus, damit bedingung && el() geht
+const teile = inhalt => inhalt.flat(Infinity).filter(x => x || x === 0);
+
+function el(tag, klasse, ...inhalt) {
+  const e = document.createElement(tag);
+  if (klasse) e.className = klasse;
+  e.append(...teile(inhalt));
+  return e;
+}
+
+function fuelle(e, ...inhalt) {
+  e.replaceChildren(...teile(inhalt));
+}
+
+// wie join(), aber für Elemente
+const gereiht = (liste, trenner) => liste.flatMap((x, i) => i ? [trenner, x] : [x]);
+
+function mit(e, attribute) {
+  for (const [name, wert] of Object.entries(attribute)) e.setAttribute(name, wert);
+  return e;
+}
+
+// --- Wiki ---
+const WIKI = {de: "https://wiki-de.guildwars2.com", en: "https://wiki.guildwars2.com"};
+const link = (text, adresse) => mit(el("a", "", text), {href: adresse, target: "_blank", rel: "noopener"});
+
+// Die Suche springt bei einem genauen Treffer direkt auf die Seite
+const wikiSuche = name => `${WIKI[T("de", "en")]}/index.php?search=${encodeURIComponent(name)}`;
+
+// --- Speicher ---
+const speicherVon = art => ({
+  lies(name) {
+    try { return window[art].getItem(name); } catch { return null; }
+  },
+  setze(name, wert) {
+    try {
+      if (wert === null) window[art].removeItem(name);
+      else window[art].setItem(name, wert);
+    } catch { /* geht auch ohne */ }
+  },
+});
+const speicher = speicherVon("localStorage");
+const sitzung = speicherVon("sessionStorage");
+
+// Letzter Stand eines Accounts, liegt immer beim zugehörigen Key
+const FORMAT = 2;  // hochzählen, wenn sich der Aufbau ändert
+const AUFBAU = {
+  gw2chars: x => Array.isArray(x.liste),
+  gw2stand: x => Array.isArray(x.rechte) && Object.values(x.R).every(Array.isArray),
+};
+const ablage = {
+  aus(ort, name, key) {
+    try {
+      const x = JSON.parse(ort.lies(name));
+      return x.v === FORMAT && x.key === key.slice(-12) && AUFBAU[name](x) ? x : null;
+    } catch { return null; }
+  },
+  lies(name, key) {
+    return ablage.aus(sitzung, name, key) || ablage.aus(speicher, name, key);
+  },
+  setze(name, key, inhalt) {
+    if (sitzung.lies("gw2key") !== key) return;  // Key inzwischen gelöscht oder gewechselt
+    const dauerhaft = speicher.lies("gw2key") === key;
+    const stand = {...inhalt, v: FORMAT, key: key.slice(-12), zeit: Date.now()};
+    (dauerhaft ? speicher : sitzung).setze(name, JSON.stringify(stand));
+    if (dauerhaft) sitzung.setze(name, null);
+  },
+  raeume() {  // wirft raus, was nicht zum Key passt
+    for (const ort of [speicher, sitzung]) {
+      const key = ort.lies("gw2key");
+      for (const name of Object.keys(AUFBAU))
+        if (!ablage.aus(ort, name, key)) ort.setze(name, null);
+    }
+  },
+  vergiss() {
+    for (const name of Object.keys(AUFBAU)) {
+      sitzung.setze(name, null);
+      speicher.setze(name, null);
+    }
+  },
+};
+
+// --- Sprache ---
+let EN = speicher.lies("gw2sprache") === "en";
+const T = (de, en) => EN ? en : de;
+const region = () => T("de-DE", "en-GB");
+
+let MELDUNG = [() => "", ""];  // Funktion statt Text, wegen Sprachwechsel
+
+function sag(inhalt, art = "") {
+  MELDUNG = [inhalt, art];
+  $("meldung").className = `meldung ${art}`.trim();
+  fuelle($("meldung"), inhalt());
+}
+
+function meldeFehler(inhalt) {
+  $("keybox").open = true;
+  sag(inhalt, "fehler");
+}
+
+function zeigeSprache() {
+  document.documentElement.lang = T("de", "en");
+  for (const knopf of document.querySelectorAll("[data-spr]")) {
+    const an = knopf.dataset.spr === T("de", "en");
+    knopf.classList.toggle("an", an);
+    knopf.setAttribute("aria-pressed", an);
+  }
+  $("key").placeholder = T("API-Key einfügen", "Paste your API key");
+  sag(...MELDUNG);
+}
+
+function richteSpracheEin(zeichneNeu) {
+  for (const knopf of document.querySelectorAll("[data-spr]")) {
+    knopf.addEventListener("click", () => {
+      EN = knopf.dataset.spr === "en";
+      speicher.setze("gw2sprache", knopf.dataset.spr);
+      zeigeSprache();
+      zeichneNeu();
+    });
+  }
+  zeigeSprache();
+}
+
+// --- API ---
+const API = "https://api.guildwars2.com/v2/";
+const VERSUCHE = 3;
+const warte = ms => new Promise(fertig => setTimeout(fertig, ms));
+
+class ApiFehler extends Error {
+  constructor(status) {  // 0 = keine brauchbare Antwort
+    super(`GW2-API: ${status}`);
+    this.status = status;
+    this.abgelehnt = false;  // setzt rechteVon()
+  }
+}
+
+// Key als Parameter, mit Authorization-Header scheitert die API am CORS-Preflight.
+// no-store, sonst liegt die Adresse samt Key im Browser-Cache.
+async function hole(pfad, key) {
+  const adresse = API + pfad + (key ? `${pfad.includes("?") ? "&" : "?"}access_token=${encodeURIComponent(key)}` : "");
+  for (let versuch = 1; ; versuch++) {
+    let status = 0;
+    try {
+      const antwort = await fetch(adresse, {cache: "no-store", signal: AbortSignal.timeout(40000)});
+      if (antwort.ok) return await antwort.json();
+      // HTML kommt vom Server davor, nicht von der API
+      if (/json/.test(antwort.headers.get("content-type"))) status = antwort.status;
+    } catch (e) {
+      if (e.name === "TimeoutError") versuch = VERSUCHE;  // nach 40 s nicht nochmal
+    }
+    if (status === 404 && !key) return [];  // kein Treffer
+    // 403 kommt ab und zu auch bei gültigen Keys
+    const voruebergehend = [0, 403, 429].includes(status) || status >= 500;
+    if (!voruebergehend || versuch >= VERSUCHE) throw new ApiFehler(status);
+    await warte(700 * versuch);
+  }
+}
+
+async function rechteVon(key) {
+  try {
+    return (await hole("tokeninfo", key)).permissions || [];
+  } catch (e) {
+    e.abgelehnt = [400, 401, 403].includes(e.status);
+    throw e;
+  }
+}
+
+function fehlertext(e) {
+  if (!(e instanceof ApiFehler)) return `${T("Da ist etwas schiefgegangen:", "Something went wrong:")} ${e.message}`;
+  if (e.abgelehnt)
+    return T("Der Key wurde abgelehnt. Ist er richtig kopiert?", "The key was rejected. Did you copy it correctly?");
+  return T("Die GW2-API ist gerade nicht erreichbar. Bitte später nochmal.",
+    "The GW2 API is not reachable right now. Please try again later.");
+}
+
+// Mit Abstand die langsamste Abfrage (bis 27 s), deshalb merken
+const CHARAKTERE = "characters?ids=all&v=2022-03-23T19:00:00.000Z";
+const FRISCH = 5 * 60 * 1000;
+
+function kurz(c) {
+  const inv = {};
+  for (const tasche of c.bags || [])
+    for (const e of tasche?.inventory || [])
+      if (e?.count) inv[e.id] = (inv[e.id] || 0) + e.count;
+  return {
+    name: c.name, beruf: c.profession, alter: c.age || 0, inv,
+    an: (c.equipment || []).filter(e => !/Legendary/.test(e.location || "")).map(e => e.id),
+    handwerk: (c.crafting || []).map(k => ({discipline: k.discipline, rating: k.rating})),
+  };
+}
+
+// sofort = gemerkter Stand, frisch = laufende Abfrage, beides kann null sein
+function charaktere(key, vonSelbst) {
+  const alt = ablage.lies("gw2chars", key);
+  const jung = alt && Math.abs(Date.now() - alt.zeit) < FRISCH;  // abs, falls die Uhr verstellt war
+  if (jung && vonSelbst) return {sofort: alt.liste, frisch: null};
+  const frisch = hole(CHARAKTERE, key).then(antwort => {
+    const liste = antwort.map(kurz);
+    ablage.setze("gw2chars", key, {liste});
+    return liste;
+  });
+  return {sofort: alt && alt.liste, frisch};
+}
+
+// --- Gilden-Events ---
+// Stehen in der Message of the Day. Die sehen nur Mitglieder, also nirgends speichern.
+let EVENTS = null;
+let zeigeGilde = () => {};  // setzt die Gildenseite selbst
+
+async function ladeEvents(id, key) {
+  const abfrage = EVENTS = hole(`guild/${id}`, key);
+  const gilde = await abfrage.catch(() => null);
+  if (abfrage !== EVENTS) return;
+  zeigeEvents(eventsAus(String(gilde?.motd ?? "")));
+  zeigeGilde(gilde);
+}
+
+function verwirfEvents() {
+  EVENTS = null;
+  zeigeEvents([]);
+  zeigeGilde(null);
+}
+
+// Zeilen zwischen -----EVENTS----- und der nächsten Strichlinie
+function eventsAus(nachricht) {
+  const zeilen = nachricht.split("\n").map(zeile => zeile.trim()).filter(Boolean);
+  const woerter = zeile => zeile.replace(/[^\p{L}\p{N}]+/gu, " ").trim().toLowerCase();
+  const kopf = zeilen.findIndex(zeile => ["event", "events", "termine"].includes(woerter(zeile)));
+  const ende = zeilen.findIndex((zeile, i) => i > kopf && (!woerter(zeile) || /^[-–—=_*~]{3}/.test(zeile)));
+  return kopf >= 0 && ende >= 0 ? zeilen.slice(kopf + 1, ende) : [];
+}
+
+function zeigeEvents(zeilen) {
+  $("events").hidden = !zeilen.length;
+  fuelle($("events").querySelector("div"), zeilen.map(zeile => el("p", "", zeile)));
+}
+
+// --- Key ---
+const KEYFORM = /^(?:[A-F0-9-]{60,80}|[\w-]+\.[\w-]+\.[\w-]+)$/i;  // API-Key oder Subtoken
+const imFeld = () => $("key").value.trim();
+
+function zeigeHaken() {
+  $("merken").checked = Boolean(imFeld()) && imFeld() === speicher.lies("gw2key");
+}
+
+// nur mit geprüftem Key aufrufen
+function merkeKey(key, vonSelbst) {
+  sitzung.setze("gw2key", key);
+  if (key === imFeld()) {  // sonst gehört der Haken schon zum nächsten Key
+    if (vonSelbst) zeigeHaken();
+    else if ($("merken").checked) speicher.setze("gw2key", key);
+    else if (speicher.lies("gw2key") === key) speicher.setze("gw2key", null);
+  }
+  ablage.raeume();
+}
+
+// ganz = false: gemerkter Key bleibt, die API lehnt auch gültige mal ab
+function vergissKey(ganz) {
+  sitzung.setze("gw2key", null);
+  if (ganz) speicher.setze("gw2key", null);
+  ablage.vergiss();
+}
+
+function keyAusFeld() {
+  const key = imFeld();
+  if (KEYFORM.test(key)) return key;
+  if (key) {
+    meldeFehler(() => T("Das sieht nicht wie ein API-Key aus.", "That does not look like an API key."));
+  } else {  // leeres Feld = Key löschen
+    vergissKey(true);
+    zeigeHaken();
+    sag(() => T("Kein Key im Feld und keiner gemerkt.", "No key in the field and none remembered."));
+  }
+  return null;
+}
+
+// nur der letzte Abgleich zählt
+let ABGLEICH = 0;
+
+// Rückgabe: gilt dieser Abgleich noch? Nach jedem await fragen.
+function beginneAbgleich() {
+  const nummer = ++ABGLEICH;
+  $("los").disabled = true;
+  return () => nummer === ABGLEICH;
+}
+
+function beendeAbgleich() {
+  ABGLEICH++;
+  $("los").disabled = false;
+}
+
+function richteKeyFeldEin(starte) {
+  $("key").value = sitzung.lies("gw2key") || speicher.lies("gw2key") || "";
+  zeigeHaken();
+  ablage.raeume();
+
+  $("los").addEventListener("click", () => starte());
+  $("key").addEventListener("keydown", e => { if (e.key === "Enter") starte(); });
+  $("merken").addEventListener("change", () => {
+    const geprueft = sitzung.lies("gw2key");
+    if (!$("merken").checked) speicher.setze("gw2key", null);
+    else if (geprueft && geprueft === imFeld()) speicher.setze("gw2key", geprueft);
+    ablage.raeume();
+  });
+  // Key in einem anderen Tab gemerkt oder gelöscht
+  window.addEventListener("storage", e => {
+    if (e.key !== "gw2key" && e.key !== null) return;
+    zeigeHaken();
+    ablage.raeume();
+  });
+  // Zurück-Button: sonst steht kurz der alte Stand da, auch wenn der Key schon gelöscht ist
+  window.addEventListener("pagehide", e => { if (e.persisted) document.querySelector("main").hidden = true; });
+  window.addEventListener("pageshow", e => {
+    if (!e.persisted) return;
+    beendeAbgleich();
+    location.reload();
+  });
+  return Boolean($("key").value);
+}
+
+// --- Gildenhalle ---
+const D = JSON.parse($("daten").textContent);
+const ALLE_BERUFE = Object.keys(D.berufe);
+const zahl = n => Number(n).toLocaleString(region(), {maximumFractionDigits: 2});
+const rezept = id => D.rezepte[id];
+const berufName = beruf => T(D.berufe[beruf] || beruf, beruf);
+const symbol = adresse => mit(el("img"), {src: adresse, alt: ""});
+const nameLink = (name, text = name) => link(text, wikiSuche(name));
+
+// haupt = gewählte Sprache, neben = die andere
+function name(id) {
+  const x = D.namen[id] || {de: String(id), en: "", symbol: ""};
+  return {...x, haupt: T(x.de, x.en || x.de), neben: T(x.en, x.de)};
+}
+
+function berufeText(r) {
+  const fehlen = ALLE_BERUFE.filter(beruf => !r.berufe.includes(beruf));
+  const berufe = !fehlen.length ? T("Jeder Beruf", "Any discipline")
+    : fehlen.join() === "Chef" ? T("Jeder Beruf außer Koch", "Any discipline except Chef")
+    : gereiht(r.berufe.map(berufName).sort().map(beruf => nameLink(beruf)), ", ");
+  return [berufe, r.stufe > 0 && T(` ab ${r.stufe}`, ` ${r.stufe}+`)];
+}
+
+// --- Rezepte ---
+const TIEFE = 12;  // falls Rezepte im Kreis führen
+
+function baumIds(id, ids = new Set()) {
+  for (const z of rezept(id)?.zutaten || []) {
+    if (ids.has(z.id)) continue;
+    ids.add(z.id);
+    baumIds(z.id, ids);
+  }
+  return ids;
+}
+
+// Reicht inv für n Stück? Verbraucht inv dabei.
+function machbar(id, n, inv, tiefe = 0) {
+  const vorhanden = Math.min(inv[id] || 0, n), rest = n - vorhanden;
+  inv[id] = (inv[id] || 0) - vorhanden;
+  if (rest <= 0) return true;
+  const r = rezept(id);
+  if (!r || tiefe > TIEFE) return false;
+  const runden = Math.ceil(rest / r.ergibt);
+  return r.zutaten.every(z => machbar(z.id, z.n * runden, inv, tiefe + 1));
+}
+
+// ohne die Stücke, die schon da sind
+function herstellbar(id, grenze, menge) {
+  if (!rezept(id)) return 0;
+  let von = 0, bis = grenze;
+  while (von < bis) {
+    const mitte = Math.ceil((von + bis) / 2);
+    if (machbar(id, mitte, {...menge, [id]: 0})) von = mitte;
+    else bis = mitte - 1;
+  }
+  return von;
+}
+
+// --- Karten ---
+function treffer(id, erg) {
+  if (erg.direkt[id] || erg.herstellbar[id]) return "hat";
+  return erg.teile[id] ? "teile" : "nichts";
+}
+
+// offene Karten, überlebt das Neuzeichnen
+const OFFEN = new Set();
+function klappe(schluessel, klasse, zu, innen) {
+  const e = el("details", klasse, el("summary", "", zu), el("div", "innen", innen));
+  e.open = OFFEN.has(schluessel);
+  e.addEventListener("toggle", () => OFFEN[e.open ? "add" : "delete"](schluessel));
+  return e;
+}
+
+function karte(m, erg) {
+  const nm = name(m.id), r = rezept(m.id), wer = r && erg && handwerker(r, erg);
+  const direkt = erg?.direkt[m.id] || 0, herst = erg?.herstellbar[m.id] || 0;
+  const du = Math.min(m.fehlt, direkt + (niemand(wer) ? 0 : herst));
+  const b = n => el("b", "", zahl(n));
+  const gib = du ? T(["Du kannst ", b(du), " geben"], ["You can give ", b(du)])
+    : herst ? T(["Du hast Zutaten für ", b(herst)], ["You have ingredients for ", b(herst)])
+    : erg?.teile[m.id] && T("Du hast ein paar Zutaten", "You have some ingredients");
+  return klappe(m.id, erg ? `kachel ${treffer(m.id, erg)}` : "kachel", [
+    el("span", "oben", el("span", "symbol", symbol(nm.symbol)), el("span", "",
+      el("span", "haupt", nameLink(nm.haupt)),
+      el("span", "neben", `${zahl(m.fehlt)} ${T(m.fehlt === 1 ? "fehlt" : "fehlen", "missing")}`))),
+    balken(m.da / m.gesamt, Math.min(m.fehlt, direkt + herst) / m.gesamt),
+    erg && el("span", "gib", gib),
+  ], [
+    el("p", "", nameLink(nm.haupt, nm.neben), " · ", T(`${zahl(m.da)} von ${zahl(m.gesamt)} eingezahlt`,
+      `${zahl(m.da)} of ${zahl(m.gesamt)} deposited`)),
+    erg && beitrag(m.id, erg, wer),
+    herstellung(m, r, erg, herst > 0 && wer?.length > 0),
+  ]);
+}
+
+function balken(anteil, du = 0) {
+  const stuecke = [[anteil, ""], [du, "du"]].filter(([teil]) => teil > 0);
+  return el("span", "balken", stuecke.map(([teil, klasse]) => {
+    const fuellung = el("i", klasse);
+    fuellung.style.width = `${(teil * 100).toFixed(1)}%`;
+    return fuellung;
+  }));
+}
+
+function beitrag(id, erg, wer) {
+  const da = erg.direkt[id], herst = erg.herstellbar[id];
+  const mengen = [
+    da && ortsliste(erg.orte[id]),
+    herst && T(`${niemand(wer) ? "Zutaten für" : "herstellbar"} ${zahl(herst)}`,
+      `${niemand(wer) ? "ingredients for" : "craftable"} ${zahl(herst)}`),
+  ].filter(Boolean);
+  return [
+    mengen.length > 0 && el("p", "", mengen.join(" · ")),
+    herst > 0 && wer?.length > 0 && el("p", "", T("Herstellen kann es: ", "Can be crafted by: "),
+      gereiht(wer, ", ")),
+    herst > 0 && niemand(wer) && el("p", "", T(
+      "Keiner deiner Charaktere kann es herstellen. Zutaten gern in die Gildenbank.",
+      "None of your characters can craft it. Feel free to put the ingredients into the guild bank.")),
+    !da && !herst && erg.teile[id] && el("p", "", T(
+      "Für ein ganzes Stück reicht es noch nicht. Zutaten gern in die Gildenbank.",
+      "Not enough for a whole one yet. Feel free to put the ingredients into the guild bank.")),
+  ];
+}
+
+const ORTE = new Map([  // alles andere sind Charakternamen
+  ["#lager", ["Materiallager", "Material Storage"]],
+  ["#bank", ["Bank", "Bank"]],
+  ["#geteilt", ["Gemeinsame Plätze", "Shared slots"]],
+]);
+function ortsliste(mengen) {
+  const orte = Object.entries(mengen).sort((a, b) => b[1] - a[1]);
+  return orte.map(([ort, n]) => `${ORTE.has(ort) ? T(...ORTE.get(ort)) : ort} ${zahl(n)}`).join(" · ");
+}
+
+// null = unbekannt, lädt noch oder Recht fehlt
+function handwerker(r, {chars, laedt}) {
+  if (laedt || !chars.length) return null;
+  return chars.flatMap(c => c.handwerk
+    .filter(k => r.berufe.includes(k.discipline) && k.rating >= r.stufe)
+    .map(k => [`${c.name} (`, nameLink(berufName(k.discipline)), ` ${k.rating})`]));
+}
+const niemand = wer => wer?.length === 0;
+
+function herstellung(m, r, erg, stehtDa) {
+  if (!r) return el("p", "", T("Nicht über Berufe herstellbar.", "Cannot be crafted."));
+  const mehrere = r.ergibt > 1 && el("p", "leer-hinweis", T(
+    `Ein Durchgang ergibt ${r.ergibt} Stück, Mengen pro Stück.`,
+    `One craft yields ${r.ergibt}, amounts are per piece.`));
+  return [
+    !stehtDa && el("p", "", berufeText(r)),
+    el("div", "baum", mehrere, zutaten(m.id, 1, erg && erg.menge)),
+  ];
+}
+
+// Mengen pro Stück des Materials oben
+function zutaten(id, stueck, menge, pfad = new Set([id])) {
+  const r = rezept(id);
+  return r.zutaten.map(z => {
+    const n = z.n * stueck / r.ergibt, nm = name(z.id), eigenes = rezept(z.id);
+    const weiter = eigenes && !pfad.has(z.id);
+    const gleicherBeruf = weiter && r.berufe.every(b => eigenes.berufe.includes(b)) && eigenes.stufe <= r.stufe;
+    const da = menge && (menge[z.id] || 0);
+    return [
+      el("div", "knoten",
+        symbol(nm.symbol),
+        el("span", "n", `${zahl(n)}×`),
+        el("span", "name", nameLink(nm.haupt), el("small", "", nm.neben),
+          weiter && !gleicherBeruf && el("small", "beruf", berufeText(eigenes))),
+        menge && el("span", da ? "du-hat" : "du-hat null", `${T("du", "you")}: ${zahl(da)}`)),
+      weiter && el("div", "unter", zutaten(z.id, n, menge, new Set(pfad).add(z.id))),
+    ];
+  });
+}
+
+function zeichne(erg) {
+  if (!D.materialien.length) {
+    fuelle($("liste"), el("p", "meldung gut", T("Alles eingezahlt, danke! Die Schatzkammer braucht gerade nichts.",
+      "Everything has been deposited, thank you! The treasury needs nothing right now.")));
+    return;
+  }
+  const rang = m => erg ? ["nichts", "teile", "hat"].indexOf(treffer(m.id, erg)) : 0;
+  const reihe = [...D.materialien].sort((a, b) => rang(b) - rang(a));
+  fuelle($("liste"), reihe.map(m => karte(m, erg)));
+}
+
+// --- Als Nächstes ---
+function zeichneNaechstes() {
+  if (!D.naechstes) return;
+  const {id, fehlt} = D.naechstes, ausbau = D.schatz.ausbauten.find(a => a.id === id);
+  const summe = mengen => mengen.reduce((s, n) => s + n, 0);
+  const offen = summe(fehlt.map(([, n]) => n)), braucht = summe(Object.values(ausbau.braucht));
+  const material = fehlt.slice(0, 4).map(([item, n]) =>
+    [el("b", "", `${zahl(n)}×\u00a0`), nameLink(name(item).haupt)]);
+  fuelle($("naechstes"), el("section", "leiste naechstes",
+    el("span", "symbol", symbol(ausbau.symbol)),
+    el("div", "", el("h2", "", T("Als Nächstes: ", "Up next: "), kurzname(ausbau)),
+      el("p", "leise", T("noch ", ""), gereiht(material, ", "), fehlt.length > 4 && " …", T("", " to go"))),
+    balken(1 - offen / braucht)));
+}
+
+// --- Seit dem letzten Besuch ---
+const BESUCH = "gw2besuch";
+const PAUSE = 6 * 60 * 60 * 1000;  // vorher ist es noch derselbe Besuch
+let NEU = null;
+
+function pruefeBesuch() {
+  try {
+    const basis = letzterBesuch(), neues = basis && vergleiche(basis.schatz, D.schatz);
+    if (neues && Object.values(neues).some(liste => liste.length)) NEU = {...neues, gesehen: basis.gesehen};
+    zeichneBesuch();
+  } catch {  // gemerkter Stand kaputt
+    NEU = null;
+    speicher.setze(BESUCH, null);
+    fuelle($("besuch"));
+  }
+}
+
+// gibt den letzten Stand zurück und merkt sich den neuen
+function letzterBesuch() {
+  const heute = {gesehen: Date.now(), schatz: D.schatz};
+  let alt = JSON.parse(speicher.lies(BESUCH));
+  if (!alt || alt.v !== 1) alt = {...heute, basis: heute};  // erster Besuch
+  const basis = heute.gesehen - alt.gesehen > PAUSE ? {gesehen: alt.gesehen, schatz: alt.schatz} : alt.basis;
+  const schatz = alt.schatz.zeit > D.schatz.zeit ? alt.schatz : D.schatz;
+  speicher.setze(BESUCH, JSON.stringify({v: 1, gesehen: heute.gesehen, schatz, basis}));
+  return basis.schatz.zeit < D.schatz.zeit ? basis : null;
+}
+
+// Gebaut ist, was die Schatzkammer nicht mehr meldet.
+// Dessen Material ist verbraucht und zählt deshalb als eingezahlt mit.
+function vergleiche(alt, neu) {
+  const gemeldet = new Set(neu.gemeldet), bekannt = new Set(alt.ausbauten.map(a => a.id));
+  const gebaut = alt.ausbauten.filter(a => !gemeldet.has(a.id));
+  const dazu = neu.ausbauten.filter(a => !bekannt.has(a.id));
+  const bedarf = (ausbauten, id) => ausbauten.reduce((summe, a) => summe + (a.braucht[id] || 0), 0);
+  const eingezahlt = Object.entries({...alt.namen, ...neu.namen}).map(([id, beschriftung]) => {
+    const vorher = alt.bestand[id] || 0, jetzt = neu.bestand[id] || 0;
+    const offen = bedarf(neu.ausbauten, id), verbaut = bedarf(gebaut, id);
+    // ohne offenen Bedarf nur abhaken, wenn es verbaut wurde
+    return {...beschriftung, n: jetzt - vorher + verbaut, komplett: offen ? jetzt >= offen : verbaut > 0};
+  });
+  return {eingezahlt: eingezahlt.filter(x => x.n > 0).sort((a, b) => b.n - a.n), gebaut, dazu};
+}
+
+function zeichneBesuch() {
+  if (!NEU) return fuelle($("besuch"));
+  const {eingezahlt, gebaut, dazu, gesehen} = NEU;
+  const tag = new Date(gesehen).toLocaleDateString(region(), {day: "numeric", month: "long"});
+  const summe = zahl(eingezahlt.reduce((s, x) => s + x.n, 0));
+  const kurz = [
+    eingezahlt.length && T(`${summe} eingezahlt`, `${summe} deposited`),
+    gebaut.length && T(`${gebaut.length} gebaut`, `${gebaut.length} built`),
+    dazu.length && T(`${dazu.length} neu dazu`, `${dazu.length} new`)];
+  const mehr = x => [x.n > 0 && el("b", "", `+${zahl(x.n)}`), x.komplett && "✓"];
+  fuelle($("besuch"), klappe("besuch", "leiste", [
+    el("h2", "", T(`Neu seit ${tag}`, `New since ${tag}`)), el("span", "leise", kurz.filter(Boolean).join(" · ")),
+  ], [
+    gruppe(T("Eingezahlt", "Deposited"), eingezahlt, mehr),
+    gruppe(T("Gebaut", "Built"), gebaut, mehr),
+    gruppe(T("Neu dazu", "New"), dazu, mehr),
+  ]));
+}
+
+function gruppe(titel, liste, mehr) {
+  return liste.length > 0 && el("div", "", el("p", "", titel), el("div", "reihe",
+    liste.map(x => el("div", "", symbol(x.symbol), kurzname(x), mehr(x)))));
+}
+
+function kurzname(x) {
+  const ganz = T(x.de, x.en || x.de);
+  return nameLink(ganz, ganz.replace(/^(Gilden-Verbesserung|Guild Enhancement): /, ""));
+}
+
+// --- Ätherium ---
+// nur für Mitglieder, nicht speichern
+let GILDE = null;
+zeigeGilde = gilde => {
+  GILDE = gilde;
+  zeichneMine();
+};
+
+// werte = [ab Gildenstufe, Wert]
+const erreicht = (werte, stufe) => Math.max(...werte.filter(([ab]) => ab <= stufe).map(([, wert]) => wert));
+
+function zeichneMine() {
+  const {aetherium: da, favor, level} = GILDE || {};
+  if (![da, favor, level].every(Number.isFinite)) return fuelle($("mine"));  // kein Mitglied
+  const lager = Math.max(erreicht(D.mine.lager, level), da);
+  const stunden = Math.ceil((lager - da) / erreicht(D.mine.rate, level));
+  const materialDa = a => Object.entries(a.braucht).every(([id, n]) => (D.schatz.bestand[id] || 0) >= n);
+  const bereit = D.schatz.ausbauten.filter(materialDa)
+    .map(a => ({...a, aetherium: D.kosten[a.id][0], gunst: D.kosten[a.id][1]}))
+    .sort((a, b) => b.aetherium - a.aetherium || a.de.localeCompare(b.de));
+  const zuGross = a => a.aetherium > lager, zuTeuer = a => a.gunst > favor;
+  const offen = bereit.filter(a => !zuGross(a) && !zuTeuer(a));
+  const kosten = a => el("span", "leise", zahl(a.aetherium));
+  fuelle($("mine"), klappe("mine", "leiste", [
+    el("span", "symbol", symbol(D.mine.symbol)), el("h2", "", T("Ätherium", "Aetherium")), balken(da / lager),
+    el("span", "leise", `${zahl(da)} / ${zahl(lager)}`),
+    da < lager ? el("span", "leise", T(`voll in ${stunden} Std.`, `full in ${stunden} h`))
+      : el("span", "leise voll", T("Lager voll", "Storage full")),
+  ], [
+    gruppe(T("Einzeln baubar", "Each ready to build"), offen.filter(a => a.aetherium <= da), kosten),
+    gruppe(nameLink(T("Ätherium", "Aetherium"), T("Zu wenig Ätherium", "Not enough aetherium")),
+      offen.filter(a => a.aetherium > da), kosten),
+    gruppe(nameLink(T("Bergwerk", "Guild Mine"), T("Lager zu klein", "Storage too small")),
+      bereit.filter(zuGross), kosten),
+    gruppe(nameLink(T("Gunst", "Favor"), T("Zu wenig Gunst", "Not enough favor")),
+      bereit.filter(a => zuTeuer(a) && !zuGross(a)), kosten),
+  ]));
+}
+
+// --- Abgleich ---
+let ERG = null;
+let ERG_KEY = null;
+
+async function abgleichen(vonSelbst = false) {
+  const key = keyAusFeld();
+  if (key && $("los").disabled) return;  // läuft schon
+  verwirfEvents();
+  if (!key || key !== ERG_KEY) vergissErgebnis();
+  if (!key) return beendeAbgleich();
+  const gilt = beginneAbgleich();
+  sag(() => T("Frage die GW2-API ab …", "Asking the GW2 API …"));
+  try {
+    const rechte = await rechteVon(key);
+    if (!gilt()) return;
+    merkeKey(key, vonSelbst);
+    if (!vonSelbst) $("keybox").open = false;
+    if (rechte.includes("guilds")) ladeEvents(D.gilde, key);
+    if (!D.materialien.length) return sag(() => "");
+    if (!rechte.includes("inventories"))
+      return meldeFehler(() =>
+        T("Dem Key fehlt das Recht „inventories“.", "The key is missing the “inventories” permission."));
+    await gleicheBestandAb(key, rechte.includes("characters"), vonSelbst, gilt);
+  } catch (e) {
+    if (!gilt()) return;
+    if (e.abgelehnt) {
+      vergissKey(false);
+      vergissErgebnis();
+    }
+    if (!(e instanceof ApiFehler)) ablage.vergiss();  // vielleicht lag es am gemerkten Stand
+    meldeFehler(() => fehlertext(e));
+  } finally {
+    if (gilt()) beendeAbgleich();
+  }
+}
+
+function vergissErgebnis() {
+  ERG = ERG_KEY = null;
+  zeichne(null);
+}
+
+// Charaktere brauchen lange, deshalb erst mal den Rest zeigen
+async function gleicheBestandAb(key, mitCharakteren, vonSelbst, gilt) {
+  const zeige = (bestand, chars, laedt = false) => {
+    ERG = werteAus(bestand, chars, laedt);
+    ERG_KEY = key;
+    zeichne(ERG);
+  };
+  const aktualisiere = () => sag(() => T("Aktualisiere …", "Updating …"));
+  const {sofort, frisch} = mitCharakteren ? charaktere(key, vonSelbst) : {sofort: [], frisch: null};
+  let gestoert = false;
+  const chars = frisch ? frisch.catch(() => { gestoert = true; return sofort || []; }) : sofort;
+
+  const stand = sofort && ablage.lies("gw2stand", key);
+  if (stand) {
+    zeige(stand.R, sofort);
+    aktualisiere();
+  }
+  const pfade = ["account/materials", "account/bank", "account/inventory"];
+  const [lager, bank, geteilt] = await Promise.all(pfade.map(pfad => hole(pfad, key)));
+  if (!gilt()) return;
+  const bestand = {lager, bank, geteilt};
+  if (!await Promise.race([chars, null])) {  // Charaktere laden noch
+    zeige(bestand, sofort || [], !sofort);
+    if (sofort) aktualisiere();
+    else sag(() => T("Deine Charaktere laden noch, Taschen und Berufe kommen gleich dazu …",
+      "Your characters are still loading, bags and crafting disciplines will follow …"));
+  }
+  const taschen = await chars;
+  if (!gilt()) return;
+  zeige(bestand, taschen);
+  fasseZusammen(ERG, !mitCharakteren, gestoert && (sofort ? "alt" : "fehlt"));
+}
+
+function werteAus({lager, bank, geteilt}, chars, laedt) {
+  const relevant = new Set(Object.keys(D.namen).map(Number)), menge = {}, orte = {};
+  const zaehle = (ort, liste) => {
+    for (const e of liste || []) {
+      if (!e?.count || !relevant.has(e.id)) continue;
+      menge[e.id] = (menge[e.id] || 0) + e.count;
+      orte[e.id] ??= {};
+      orte[e.id][ort] = (orte[e.id][ort] || 0) + e.count;
+    }
+  };
+  zaehle("#lager", lager);
+  zaehle("#bank", bank);
+  zaehle("#geteilt", geteilt);
+  for (const c of chars) zaehle(c.name, Object.entries(c.inv).map(([id, count]) => ({id: Number(id), count})));
+
+  const erg = {laedt, chars, menge, orte, direkt: {}, herstellbar: {}, teile: {}};
+  for (const {id, fehlt} of D.materialien) {
+    erg.direkt[id] = menge[id] || 0;
+    erg.herstellbar[id] = herstellbar(id, Math.max(0, fehlt - erg.direkt[id]), menge);
+    erg.teile[id] = [...baumIds(id)].some(zutat => menge[zutat]);
+  }
+  return erg;
+}
+
+// stoerung: "alt" = Charaktere vom letzten Mal, "fehlt" = gar keine
+function fasseZusammen(erg, ohneRecht, stoerung) {
+  const anzahl = passt => D.materialien.filter(({id}) => passt(id)).length;
+  const alle = D.materialien.length;
+  const n = anzahl(id => treffer(id, erg) === "hat"), teile = anzahl(id => treffer(id, erg) === "teile");
+
+  const text = () => n ? T(
+      `Du kannst bei ${n} von ${alle} Materialien helfen. Danke!`,
+      `You can help with ${n} of ${alle} materials. Thank you!`)
+    : teile ? T(`Du hast Zutaten für ${teile} der gesuchten Materialien. Danke!`,
+      `You have ingredients for ${teile} of the requested materials. Thank you!`)
+    : T("Von den gesuchten Materialien und ihren Zutaten hast du gerade nichts.",
+      "You currently have none of the requested materials or their ingredients.");
+
+  const kleingedrucktes = () => [
+    ohneRecht && T("(Ohne Recht „characters“ fehlen Charaktertaschen und Berufe.)",
+      "(Without the “characters” permission, character bags and crafting disciplines are missing.)"),
+    stoerung === "fehlt" && T("(Deine Charaktere konnte ich gerade nicht laden, Taschen und Berufe fehlen.)",
+      "(Your characters could not be loaded right now, bags and crafting disciplines are missing.)"),
+    stoerung === "alt" && T(
+      "(Deine Charaktere konnte ich gerade nicht laden, Taschen und Berufe sind vom letzten Mal.)",
+      "(Your characters could not be loaded right now, bags and crafting disciplines are from last time.)"),
+  ].filter(Boolean).join(" ");
+
+  sag(() => [text(), kleingedrucktes() && el("small", "", kleingedrucktes())], n || teile ? "gut" : "");
+}
+
+// --- Start ---
+function zeigeAlter() {
+  const geprueft = new Date(D.schatz.zeit * 1000);
+  const minuten = Math.max(1, Math.round((Date.now() - geprueft.getTime()) / 60000));
+  const [n, einheit] = minuten < 60 ? [minuten, "minute"]
+    : minuten < 48 * 60 ? [Math.round(minuten / 60), "hour"] : [Math.round(minuten / 1440), "day"];
+  $("alter").textContent = new Intl.RelativeTimeFormat(T("de", "en")).format(-n, einheit);
+  $("alter").classList.toggle("veraltet", minuten > 24 * 60);
+  $("alter").title = geprueft.toLocaleString(region(), {dateStyle: "medium", timeStyle: "short"});
+}
+
+function zeichneAlles() {
+  document.title = T("Gildenhalle [SOUL] · Was kann ich beitragen?", "Guild hall [SOUL] · What can I contribute?");
+  zeigeAlter();
+  zeichneNaechstes();
+  zeichneMine();
+  zeichneBesuch();
+  zeichne(ERG);
+}
+
+function starte() {
+  const bekannt = richteKeyFeldEin(abgleichen);
+  richteSpracheEin(zeichneAlles);
+  zeichneAlles();
+  pruefeBesuch();
+  setInterval(zeigeAlter, 60 * 1000);
+  if (!bekannt) return;
+  $("keybox").open = false;
+  abgleichen(true);
+}
+
+// nicht in fremde Seiten einbetten lassen, per Header geht das bei GitHub Pages nicht
+if (window.top === window.self) starte();
+else document.body.replaceChildren();
+</script>
+</body>
+</html>
